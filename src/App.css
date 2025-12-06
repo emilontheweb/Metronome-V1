@@ -1,0 +1,109 @@
+/* App layout */
+
+.app {
+  display: flex;
+  flex-direction: column;
+}
+
+.app h1 {
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+label{
+  font-size: 25px;
+}
+
+.bpm-module{
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  align-items: center;
+}
+
+.bpm-module input {
+  background-color: transparent;
+  border: none;
+  font-size: 25px;
+  padding: 0;
+  padding-top: 0.1em;
+  width:2.5em;
+}
+
+/* Beat indicator layout */
+.beat-indicator {
+  margin: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Individual circles */
+.beat-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #ddd;
+  transition: background-color 0.12s, transform 120ms, box-shadow 160ms;
+}
+
+/* add glow + slight scale on active beats */
+.beat-circle.active {
+  transform: scale(1.08);
+  box-shadow: 0 0 18px rgba(78, 205, 196, 0.28);
+  animation: beat-pulse 220ms ease-out;
+}
+
+/* stronger accent glow for beat 1 */
+.beat-circle.accent.active {
+  background-color: #ff6b6b; /* accented active */
+  box-shadow: 0 0 28px rgba(255, 107, 107, 0.45);
+}
+
+/* Regular active beat */
+.beat-circle.active:not(.accent) {
+  background-color: #4ecdc4;
+}
+
+/* small pulse animation */
+@keyframes beat-pulse {
+  0%   { transform: scale(1);    opacity: 1; }
+  60%  { transform: scale(1.18); opacity: 0.95; }
+  100% { transform: scale(1.08); opacity: 1; }
+}
+
+.volume-control{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+
+.volume-info{
+  margin-bottom: 1em;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.volume-info p{
+  margin: 0;
+  font-size: 25px;
+}
+
+/* Controls spacing */
+.controls {
+  margin-top: 1em;
+  display: flex;
+  justify-content: center;
+}
+
+.controls button {
+  padding: 0.3em 1em;
+  font-size: 25px;
+}
+
+.controls button:hover {
+  box-shadow: 0 0 50px 5px rgba(53, 255, 178, 0.45);
+}
